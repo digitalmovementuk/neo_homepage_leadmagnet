@@ -1,7 +1,7 @@
 /**
  * HeroForm — „Kostenloses Erstgespräch" im Homepage-Hero · v1.0 (26.11.2026)
  * Quelle: mockups/hero-merge-2026-11-26/neo-hero-merge-v2.html.
- * Weg der Anfrage: WhatsApp-Übergabe wie im Kontaktformular (wa.me mit vorbereiteter Nachricht).
+ * Kontakt per WhatsApp, E-Mail oder Direktanruf.
  * Licht: an bei Maus über der Karte; bleibt an, solange ein Feld Text hat oder fokussiert ist.
  * Touch = Licht bei Fokus/Tippen. Reduzierte Bewegung = Licht statisch (kein Folgen der Maus).
  *
@@ -10,12 +10,13 @@
  */
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
+import { Mail, Phone } from "lucide-react";
 import { business } from "../content";
 import { PROVENEXPERT_PROFILE_URL } from "../content/platforms";
 import { useLang, LangLink } from "../lib/i18n";
 import "./hero-form.css";
 
-type Status = "form" | "sent" | "blocked";
+type Status = "form" | "sent" | "blocked" | "email";
 type Errs = { web: boolean; mail: boolean; consent: boolean };
 
 const MAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -39,14 +40,18 @@ export function HeroForm() {
         consentLink: "privacy policy",
         consentB: ".",
         consentErr: "Please confirm that you have read the privacy policy.",
-        btn: "Send request via WhatsApp",
-        fine: "Your details reach us via WhatsApp. No spam, no sales pressure.",
+        channels: "Send your enquiry via",
+        call: "Direct call",
+        fine: "WhatsApp or your email app opens a draft for you to send.",
         okTitle: "WhatsApp is open",
         okText: "Please send the prepared message. We reply within 24 hours.",
         okLink: "WhatsApp didn't open? Tap here",
         blockTitle: "WhatsApp could not be opened",
         blockText: "Your browser blocked the new window. Tap the button and send the prepared message.",
         blockLink: "Open WhatsApp",
+        emailTitle: "Email draft ready",
+        emailText: "Send the prepared message from your email app.",
+        emailLink: "Open email",
         again: "Change details",
         hello: "Hello NEO, request for a free initial consultation:",
         source: "Source: homepage hero",
@@ -68,14 +73,18 @@ export function HeroForm() {
         consentLink: "Datenschutzerklärung",
         consentB: " zur Kenntnis genommen.",
         consentErr: "Bitte bestätigen Sie, dass Sie die Datenschutzerklärung zur Kenntnis genommen haben.",
-        btn: "Anfrage per WhatsApp senden",
-        fine: "Ihre Angaben gehen per WhatsApp an uns. Kein Spam, kein Verkaufsdruck.",
+        channels: "Anfrage senden über",
+        call: "Direktanruf",
+        fine: "WhatsApp oder Ihr E-Mail-Programm öffnet einen Entwurf. Sie senden ihn selbst ab.",
         okTitle: "WhatsApp ist geöffnet",
         okText: "Bitte senden Sie die vorbereitete Nachricht ab. Wir antworten innerhalb von 24 Stunden.",
         okLink: "WhatsApp nicht geöffnet? Hier tippen",
         blockTitle: "WhatsApp konnte nicht geöffnet werden",
         blockText: "Ihr Browser hat das neue Fenster blockiert. Tippen Sie auf den Knopf und senden Sie die vorbereitete Nachricht ab.",
         blockLink: "WhatsApp öffnen",
+        emailTitle: "E-Mail-Entwurf vorbereitet",
+        emailText: "Senden Sie die vorbereitete Nachricht aus Ihrem E-Mail-Programm.",
+        emailLink: "E-Mail öffnen",
         again: "Angaben ändern",
         hello: "Hallo NEO, Anfrage für ein kostenloses Erstgespräch:",
         source: "Quelle: Startseite Hero",
@@ -91,7 +100,7 @@ export function HeroForm() {
   const [hp, setHp] = useState("");
   const [tried, setTried] = useState(false);
   const [status, setStatus] = useState<Status>("form");
-  const [waUrl, setWaUrl] = useState<string>(business.whatsappHref);
+  const [draftUrl, setDraftUrl] = useState("");
 
   const [over, setOver] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -187,7 +196,8 @@ export function HeroForm() {
     if (errs.mail) return mailRef.current?.focus();
     if (errs.consent) return consentRef.current?.focus();
 
-    const lines = [
+    const viaEmail = (e.nativeEvent as SubmitEvent).submitter?.getAttribute("value") === "email";
+    const message = [
       L.hello,
       `${L.lWeb}: ${web.trim()}`,
       `E-Mail: ${mail.trim()}`,
@@ -195,12 +205,22 @@ export function HeroForm() {
       L.source,
     ]
       .filter(Boolean)
-      .join("\n");
-    const url = `${business.whatsappHref}?text=${encodeURIComponent(lines)}`;
-    setWaUrl(url);
+      .join(viaEmail ? "\r\n" : "\n");
+    const body = encodeURIComponent(message);
+    const url = viaEmail
+      ? `${business.emailHref}?subject=${encodeURIComponent(L.title)}&body=${body}`
+      : `${business.whatsappHref}?text=${body}`;
+    setDraftUrl(url);
 
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: "hero_form_submit", form: "erstgespraech", interest: interest || "none" });
+    setFocused(false);
+
+    if (viaEmail) {
+      setStatus("email");
+      window.location.assign(url);
+      return;
+    }
 
     // Ohne "noopener" liefert window.open ein Fenster zurück, so lässt sich ein Popup-Blocker erkennen.
     const w = window.open(url, "_blank");
@@ -214,8 +234,13 @@ export function HeroForm() {
     } else {
       setStatus("blocked");
     }
-    setFocused(false);
   };
+
+  const result = status === "email"
+    ? { title: L.emailTitle, text: L.emailText, link: L.emailLink }
+    : status === "sent"
+      ? { title: L.okTitle, text: L.okText, link: L.okLink }
+      : { title: L.blockTitle, text: L.blockText, link: L.blockLink };
 
   const cls = ["hero-form", "rv", shown ? "in" : "", lit ? "is-lit" : "", status !== "form" ? "is-sent" : ""]
     .filter(Boolean)
@@ -323,15 +348,23 @@ export function HeroForm() {
             </span>
           </div>
 
-          <button type="submit" className="nhf-btn">
-            <span>{L.btn}</span>
-            <span className="nhf-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5 12h14" />
-                <path d="m13 6 6 6-6 6" />
-              </svg>
-            </span>
-          </button>
+          <fieldset className="nhf-channels">
+            <legend>{L.channels}</legend>
+            <div className="nhf-channel-row">
+              <button type="submit" name="channel" value="whatsapp" className="nhf-channel nhf-channel-primary">
+                <img src={`${import.meta.env.BASE_URL}logos/platforms/whatsapp.svg`} alt="" width={16} height={16} />
+                <span>WhatsApp</span>
+              </button>
+              <button type="submit" name="channel" value="email" className="nhf-channel">
+                <Mail size={16} aria-hidden="true" />
+                <span>{L.mail}</span>
+              </button>
+              <a href={business.phoneHref} className="nhf-channel">
+                <Phone size={16} aria-hidden="true" />
+                <span>{L.call}</span>
+              </a>
+            </div>
+          </fieldset>
           <a
             href={PROVENEXPERT_PROFILE_URL}
             target="_blank"
@@ -351,10 +384,10 @@ export function HeroForm() {
               <path d="m5 12.5 4.5 4.5L19 7.5" />
             </svg>
           </div>
-          <h3>{status === "sent" ? L.okTitle : L.blockTitle}</h3>
-          <p>{status === "sent" ? L.okText : L.blockText}</p>
-          <a className="nhf-wa" href={waUrl} target="_blank" rel="noopener noreferrer">
-            {status === "sent" ? L.okLink : L.blockLink}
+          <h3>{result.title}</h3>
+          <p>{result.text}</p>
+          <a className="nhf-wa" href={draftUrl} target={status === "email" ? undefined : "_blank"} rel="noopener noreferrer">
+            {result.link}
           </a>
           <button type="button" className="nhf-again" onClick={() => setStatus("form")}>
             {L.again}

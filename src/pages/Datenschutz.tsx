@@ -49,14 +49,15 @@ export function Datenschutz() {
         </p>
       </LegalSection>
 
-      <LegalSection title="5. Kontakt per Telefon, WhatsApp und Formular">
+      <LegalSection title="5. Kontakt per Telefon, E-Mail, WhatsApp und Formular">
         <p>
           Rufen Sie uns an oder schreiben Sie uns, verarbeiten wir Ihre Angaben, um Ihre Anfrage zu
           beantworten (Art. 6 Abs. 1 lit. b DSGVO).
         </p>
         <p>
-          Die Formulare auf dieser Website speichern nichts auf unserem Server. Beim Absenden öffnet
-          sich WhatsApp mit einer vorausgefüllten Nachricht, die Sie selbst prüfen und absenden.
+          Die Formulare auf dieser Website speichern nichts auf unserem Server. Je nach Ihrer Auswahl
+          öffnet sich WhatsApp oder Ihr E-Mail-Programm mit einer vorausgefüllten Nachricht, die Sie
+          selbst prüfen und absenden.
           WhatsApp wird von WhatsApp Ireland Limited, Merrion Road, Dublin 4, Irland, betrieben; dabei
           gelten die Datenschutzhinweise von WhatsApp. Wir löschen Anfragen, sobald sie erledigt sind
           und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.

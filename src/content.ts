@@ -6,9 +6,8 @@ export const business = {
   tagline: "Neue Website. Google Seite 1. In 90 Tagen.",
   phone: "+49 160 9689 7003",
   phoneHref: "tel:+4916096897003",
-  // Keine öffentliche E-Mail, bis ein funktionierendes NEO-Postfach existiert.
-  email: "",
-  emailHref: "",
+  email: "office@neotheagency.de",
+  emailHref: "mailto:office@neotheagency.de",
   whatsapp: "+49 160 9689 7003",
   whatsappHref: "https://wa.me/4916096897003",
   address: {
