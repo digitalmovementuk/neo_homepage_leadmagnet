@@ -256,7 +256,7 @@ export function Hero() {
               aria-label={isEN
                 ? "ProvenExpert: 5 out of 5 stars and 100% recommended"
                 : "ProvenExpert: 5 von 5 Sternen und 100 % Empfehlungen"}
-              className="block w-[108px] rounded-lg bg-black/55 pb-0.5 text-center shadow-lg outline-offset-4 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white min-[380px]:w-[120px] sm:w-[140px] xl:w-[156px]"
+              className="block w-[108px] rounded-lg pb-0.5 text-center drop-shadow-[0_2px_5px_rgba(0,0,0,0.6)] outline-offset-4 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white min-[380px]:w-[120px] sm:w-[140px] xl:w-[156px]"
             >
               <span className="relative block" aria-hidden="true">
                 <img
