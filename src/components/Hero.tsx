@@ -39,6 +39,7 @@ export function Hero() {
   const seo = t.services.items.find((it) => it.key === "seo");
   const websites = t.services.items.find((it) => it.key === "websites");
   const isEN = lang === "en";
+  const kununuScore = isEN ? "5.0" : "5,0";
 
   const slides: HeroSlide[] = [
     {
@@ -254,8 +255,8 @@ export function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={isEN
-                ? "ProvenExpert: 5 out of 5 stars and 100% recommended from 2 customer reviews"
-                : "ProvenExpert: 5 von 5 Sternen und 100 % Empfehlungen aus 2 Kundenbewertungen"}
+                ? "ProvenExpert: 5 out of 5 stars and 100% recommended"
+                : "ProvenExpert: 5 von 5 Sternen und 100 % Empfehlungen"}
               className="block w-full rounded-lg bg-black/55 pb-0.5 text-center shadow-lg outline-offset-4 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white lg:w-[94px] xl:w-[156px]"
             >
               <span className="relative block" aria-hidden="true">
@@ -276,16 +277,24 @@ export function Hero() {
               href={KUNUNU_REVIEWS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={isEN ? "NEO THE AGENCY employer reviews on kununu" : "Arbeitgeberbewertungen für NEO THE AGENCY auf kununu"}
-              className="grid h-11 w-full max-w-[110px] place-items-center rounded-xl border border-white/30 bg-white/95 shadow-lg outline-offset-4 transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white lg:w-[78px] xl:w-[110px]"
+              aria-label={isEN
+                ? `kununu: ${kununuScore} out of 5 stars for NEO THE AGENCY`
+                : `kununu: ${kununuScore} von 5 Sternen für NEO THE AGENCY`}
+              className="grid min-h-11 w-full max-w-[110px] grid-cols-[auto_1fr] items-center gap-1 rounded-xl border border-[#ffde73] bg-[#ffc326] bg-[linear-gradient(54deg,#ffc326_25%,#ffd969_25%,#ffd969_49%,#ffc326_49%,#ffc326_73%,#ffd969_73%)] px-1.5 py-1 text-center text-[#10295e] shadow-lg outline-offset-4 transition hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white lg:w-[78px] lg:grid-cols-1 lg:justify-items-center lg:gap-1.5 lg:py-2 xl:w-[110px] xl:py-2.5"
             >
-              <img
-                src={`${import.meta.env.BASE_URL}logos/platforms/kununu.svg`}
-                alt=""
-                width={116}
-                height={30}
-                className="h-auto w-[72px] lg:w-[60px] xl:w-[78px]"
-              />
+              <span className="grid h-8 w-8 place-items-center rounded-[5px] bg-[#10295e] lg:h-9 lg:w-9 xl:h-10 xl:w-10">
+                <img
+                  src={`${import.meta.env.BASE_URL}logos/platforms/kununu-mark.svg`}
+                  alt=""
+                  width={20}
+                  height={26}
+                  className="h-6 w-auto lg:h-7 xl:h-8"
+                />
+              </span>
+              <span className="grid justify-items-center gap-0.5" aria-hidden="true">
+                <span className="text-[18px] font-extrabold leading-none xl:text-[22px]">{kununuScore}</span>
+                <span className="whitespace-nowrap text-[12px] leading-none xl:text-[14px]">★★★★★</span>
+              </span>
             </a>
           </div>
           <PlatformBadges className="pointer-events-auto flex-1" />
