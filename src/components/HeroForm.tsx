@@ -352,16 +352,26 @@ export function HeroForm() {
             <legend>{L.channels}</legend>
             <div className="nhf-channel-row">
               <button type="submit" name="channel" value="whatsapp" className="nhf-channel nhf-channel-primary">
-                <img src={`${import.meta.env.BASE_URL}logos/platforms/whatsapp.svg`} alt="" width={16} height={16} />
+                <span className="nhf-channel-icon" aria-hidden="true">
+                  <img src={`${import.meta.env.BASE_URL}logos/platforms/whatsapp.svg`} alt="" width={16} height={16} />
+                </span>
                 <span>WhatsApp</span>
               </button>
               <button type="submit" name="channel" value="email" className="nhf-channel">
-                <Mail size={16} aria-hidden="true" />
+                <span className="nhf-channel-icon nhf-channel-icon-mail" aria-hidden="true">
+                  <Mail size={17} strokeWidth={2.1} />
+                </span>
                 <span>{L.mail}</span>
               </button>
               <a href={business.phoneHref} className="nhf-channel">
-                <Phone size={16} aria-hidden="true" />
-                <span>{L.call}</span>
+                <span className="nhf-channel-avatar" aria-hidden="true">
+                  <img src={`${import.meta.env.BASE_URL}brand/founders/johannes-kaluc-120.webp`} alt="" width={30} height={30} />
+                  <span className="nhf-channel-call-icon"><Phone size={9} strokeWidth={2.6} /></span>
+                </span>
+                <span className="nhf-channel-label">
+                  {L.call}
+                  <span className="nhf-channel-person">Johannes Kaluc</span>
+                </span>
               </a>
             </div>
           </fieldset>
@@ -370,9 +380,9 @@ export function HeroForm() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={en ? "ProvenExpert: 5 out of 5 stars" : "ProvenExpert: 5 von 5 Sternen"}
-            className="mx-auto mt-2.5 flex w-fit min-h-6 items-center gap-2 rounded px-1.5 text-[11px] font-semibold text-[#51465d] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a0e2e]"
+            className="mx-auto mt-3 flex min-h-9 w-fit items-center gap-2.5 rounded-full border border-[#e9c781] bg-[#fff4d7] px-3.5 text-[12px] font-bold text-[#493314] transition-colors hover:bg-[#ffebba] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a0e2e]"
           >
-            <span aria-hidden="true" className="text-[15px] leading-none tracking-[0.08em] text-[#805800]">★★★★★</span>
+            <span aria-hidden="true" className="text-[20px] leading-none tracking-[0.08em] text-[#8a5600]">★★★★★</span>
             <span>ProvenExpert</span>
           </a>
           <p className="form-fine">{L.fine}</p>
