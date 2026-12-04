@@ -110,7 +110,7 @@ function TestimonialCard({ t, i, total, labels, unmutedId, onUnmute }: CardProps
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.7, delay: 0.07 * i, ease: EASE_OUT }}
-      className="snap-card group relative bg-white rounded-[24px] sm:rounded-[28px] overflow-hidden flex flex-col shrink-0 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.55)]"
+      className="neo-glass-media snap-card group relative bg-white rounded-[24px] sm:rounded-[28px] overflow-hidden flex flex-col shrink-0 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.55)]"
       style={{
         scrollSnapAlign: "start",
         scrollSnapStop: "always",

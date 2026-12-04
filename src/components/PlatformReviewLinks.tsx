@@ -142,7 +142,7 @@ export function PlatformReviewLinks({ forceDe }: { forceDe?: boolean }) {
                   target="_blank"
                   rel="noopener"
                   aria-label={`${action} (${en ? "opens in a new tab" : "öffnet in neuem Tab"})`}
-                  className="group flex h-full flex-col items-center justify-between gap-4 rounded-2xl border border-ink/10 bg-white px-3 py-5 text-center transition-colors hover:border-ink/30"
+                  className="neo-glass-panel group flex h-full flex-col items-center justify-between gap-4 rounded-2xl border border-ink/10 bg-white px-3 py-5 text-center transition-colors hover:border-ink/30"
                 >
                   <span className="flex h-7 items-center">
                     <img

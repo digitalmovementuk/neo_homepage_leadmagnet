@@ -60,7 +60,7 @@ function Item({ q, a, index }: { q: string; a: string; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.5, delay: 0.04 * index, ease: EASE_OUT }}
-      className="rounded-2xl border border-ink/10 bg-white overflow-hidden"
+      className="neo-glass-panel rounded-2xl border border-ink/10 bg-white overflow-hidden"
     >
       <h3 className="m-0">
         <button

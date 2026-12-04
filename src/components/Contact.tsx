@@ -93,7 +93,7 @@ export function Contact() {
         {/* Right — form */}
         <div
           id="contact-form"
-          className="relative z-[45] scroll-mt-20 md:scroll-mt-28 overflow-hidden rounded-[28px] sm:rounded-[36px] border border-brand-violet-deep/25 bg-white shadow-[0_34px_90px_-42px_rgba(154,47,198,0.55),0_18px_46px_-30px_rgba(38,39,47,0.34)]"
+          className="neo-glass-panel relative z-[45] scroll-mt-20 md:scroll-mt-28 overflow-hidden rounded-[28px] sm:rounded-[36px] border border-brand-violet-deep/25 bg-white shadow-[0_34px_90px_-42px_rgba(154,47,198,0.55),0_18px_46px_-30px_rgba(38,39,47,0.34)]"
         >
           <div
             aria-hidden
@@ -394,7 +394,7 @@ function ContactTile({
         href={href}
         target={external ? "_blank" : undefined}
         rel={external ? "noopener noreferrer" : undefined}
-        className={`group flex flex-col items-center text-center gap-3 sm:flex-row sm:text-left sm:gap-4 rounded-2xl border border-ink/10 bg-white p-5 sm:p-5 transition hover:bg-surface-2 hover:-translate-y-0.5 shadow-card ${ring}`}
+        className={`neo-glass-panel group flex flex-col items-center text-center gap-3 sm:flex-row sm:text-left sm:gap-4 rounded-2xl border border-ink/10 bg-white p-5 sm:p-5 transition hover:bg-surface-2 hover:-translate-y-0.5 shadow-card ${ring}`}
       >
         <span
           className={`grid h-12 w-12 shrink-0 place-items-center rounded-full ${

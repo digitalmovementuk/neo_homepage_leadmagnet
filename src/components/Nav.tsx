@@ -351,7 +351,7 @@ export function Nav() {
             />
             <motion.aside
               key="drawer"
-              className="fixed inset-y-0 right-0 z-[70] w-[88%] max-w-[420px] surface-dark p-6"
+              className="neo-glass-menu fixed inset-y-0 right-0 z-[70] w-[88%] max-w-[420px] surface-dark p-6"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}

@@ -28,6 +28,7 @@ export function useLenis() {
     // smooth scroll. We hijack the click to route through lenis.scrollTo
     // and offset for the fixed nav so the target lands flush.
     const onAnchorClick = (e: MouseEvent) => {
+      if (e.defaultPrevented) return;
       const target = e.target as HTMLElement | null;
       const anchor = target?.closest?.("a") as HTMLAnchorElement | null;
       if (!anchor) return;
@@ -44,8 +45,9 @@ export function useLenis() {
       const el = document.getElementById(href.slice(1));
       if (!el) return;
       e.preventDefault();
-      lenis.scrollTo(el, { offset: -NAV_OFFSET, duration: 1.1 });
-      if (history.replaceState) history.replaceState(null, "", href);
+      const offset = Number(anchor.dataset.scrollOffset ?? -NAV_OFFSET);
+      lenis.scrollTo(el, { offset, duration: offset === 0 ? 0.65 : 1.1 });
+      history.replaceState(history.state, "", href);
     };
     document.addEventListener("click", onAnchorClick);
 

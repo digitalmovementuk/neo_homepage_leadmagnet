@@ -341,7 +341,7 @@ const CaseStorySlide = ({
         <span>{study.industry}</span>
       </div>
 
-      <div className="absolute inset-x-0 top-[64%] bottom-0 px-6 pb-9 z-20 text-center text-white pointer-events-none flex flex-col justify-start">
+      <div className="neo-case-caption absolute inset-x-0 top-[64%] bottom-0 px-6 pb-9 z-20 text-center text-white pointer-events-none flex flex-col justify-start">
         <p className="text-[11px] font-bold uppercase tracking-[0.20em] text-white/80">
           {study.client}
         </p>
@@ -467,7 +467,7 @@ function CaseRow({
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       viewport={{ once: true, amount: 0.25 }}
-      className="relative rounded-[28px] sm:rounded-[36px] overflow-hidden bg-white border border-ink/8 shadow-[0_30px_80px_-30px_rgba(27,14,46,0.18)]"
+      className="neo-glass-panel relative rounded-[28px] sm:rounded-[36px] overflow-hidden bg-white border border-ink/8 shadow-[0_30px_80px_-30px_rgba(27,14,46,0.18)]"
     >
       <div
         className={`grid md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] ${

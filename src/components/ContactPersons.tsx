@@ -156,7 +156,7 @@ export function ContactPersons({
               <li key={p.id}>
                 <Reveal delay={0.1 + i * 0.08} className="h-full">
                   <article
-                    className={`group relative flex h-full items-center gap-4 rounded-[24px] p-4 text-left transition-transform duration-300 hover:-translate-y-1 sm:flex-col sm:gap-0 sm:rounded-[28px] sm:px-7 sm:pb-7 sm:pt-8 sm:text-center ${
+                    className={`neo-glass-panel group relative flex h-full items-center gap-4 rounded-[24px] p-4 text-left transition-transform duration-300 hover:-translate-y-1 sm:flex-col sm:gap-0 sm:rounded-[28px] sm:px-7 sm:pb-7 sm:pt-8 sm:text-center ${
                       dark
                         ? "border border-white/10 bg-white/[0.04] backdrop-blur-sm"
                         : "border border-ink/10 bg-surface-2 shadow-[0_24px_60px_-34px_rgba(26,14,46,0.35)]"

@@ -2,8 +2,8 @@
  * HeroForm — „Kostenloses Erstgespräch" im Homepage-Hero · v1.0 (26.11.2026)
  * Quelle: mockups/hero-merge-2026-11-26/neo-hero-merge-v2.html.
  * Kontakt per WhatsApp, E-Mail oder Direktanruf.
- * Licht: an bei Maus über der Karte; bleibt an, solange ein Feld Text hat oder fokussiert ist.
- * Touch = Licht bei Fokus/Tippen. Reduzierte Bewegung = Licht statisch (kein Folgen der Maus).
+ * Licht: weicher Schein um die Karte, heller bei Maus, Eingabe oder Fokus.
+ * Reduzierte Bewegung: Das Licht folgt der Maus nicht.
  *
  * Changelog
  *   v1.0 (26.11.2026) Erste Fassung.
@@ -248,7 +248,6 @@ export function HeroForm() {
 
   return (
     <div ref={cardRef} id="hero-form" className={cls} onFocus={syncFocus} onBlur={syncFocus}>
-      <span className="hf-beam" aria-hidden="true" />
       <span className="hf-spot" aria-hidden="true" />
 
       {status === "form" ? (

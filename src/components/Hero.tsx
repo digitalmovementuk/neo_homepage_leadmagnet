@@ -175,7 +175,7 @@ export function Hero() {
         role="region"
         aria-roledescription="carousel"
         aria-label={lang === "en" ? "Hero carousel" : "Hero-Karussell"}
-        className="relative isolate h-[max(100svh,700px)] min-h-[100svh] w-screen overflow-hidden md:h-[100svh]"
+        className="relative isolate h-[max(100svh,740px)] min-h-[100svh] w-screen overflow-hidden md:h-[100svh]"
       >
         <div
           ref={trackRef}
@@ -218,22 +218,6 @@ export function Hero() {
         >
           {paused ? <Play size={13} fill="white" /> : <Pause size={12} fill="white" />}
         </button>
-
-        <div className="pointer-events-none absolute inset-x-0 bottom-4 z-20 flex justify-center sm:bottom-6">
-          <div className="pointer-events-auto flex items-center gap-2 sm:gap-3 rounded-full bg-white/10 px-4 py-3 backdrop-blur-md sm:px-6 sm:py-4">
-            {slides.map((s, i) => (
-              <button
-                key={s.key}
-                type="button"
-                onClick={() => goTo(i)}
-                aria-label={lang === "en" ? `Go to slide ${i + 1}` : `Zu Slide ${i + 1}`}
-                className={`h-2.5 rounded-full transition-all sm:h-3 ${
-                  activeIdx === i ? "w-9 bg-white/90 sm:w-12" : "w-2.5 bg-white/40 hover:bg-white/60 sm:w-3"
-                }`}
-              />
-            ))}
-          </div>
-        </div>
 
         <div
           ref={badgesRef}
@@ -291,6 +275,24 @@ export function Hero() {
             </div>
             <PlatformBadges className="pointer-events-auto flex-1" />
           </div>
+        </div>
+      </div>
+      <div className="neo-hero-pagination">
+        <div className="neo-glass-panel neo-glass-dark flex items-center gap-2 rounded-full border px-4 sm:gap-3 sm:px-6">
+          {slides.map((slide, i) => (
+            <button
+              key={slide.key}
+              type="button"
+              onClick={() => goTo(i)}
+              aria-label={lang === "en" ? `Go to slide ${i + 1}` : `Zu Slide ${i + 1}`}
+              aria-current={activeIdx === i ? "true" : undefined}
+              className="grid h-11 min-w-7 place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+            >
+              <span className={`block h-2.5 rounded-full transition-all sm:h-3 ${
+                activeIdx === i ? "w-9 bg-white/90 sm:w-12" : "w-2.5 bg-white/45 hover:bg-white/65 sm:w-3"
+              }`} />
+            </button>
+          ))}
         </div>
       </div>
       <div className="form-band">

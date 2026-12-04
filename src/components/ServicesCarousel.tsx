@@ -168,7 +168,7 @@ export function ServicesCarousel() {
 
       {/* Apple-style controls — dots only */}
       <div className="container-v3 mt-5 sm:mt-7 shrink-0 flex items-center justify-center">
-        <div className="flex items-center gap-2 sm:gap-3 rounded-full bg-ink/[0.10] backdrop-blur-md px-4 py-3 sm:px-6 sm:py-4">
+        <div className="neo-glass-panel flex items-center gap-2 rounded-full border sm:gap-3 bg-ink/[0.10] backdrop-blur-md px-4 py-3 sm:px-6 sm:py-4">
           {services.map((s, i) => (
             <button
               key={s.key}
@@ -222,7 +222,7 @@ const ServiceSlide = ({
       aria-roledescription="slide"
       aria-label={`${index + 1} / ${total}: ${service.title}`}
     >
-      <div className="relative h-full min-h-[460px] w-full rounded-[24px] sm:rounded-[32px] overflow-hidden bg-ink shadow-card">
+      <div className="neo-glass-media relative h-full min-h-[460px] w-full rounded-[24px] sm:rounded-[32px] overflow-hidden bg-ink shadow-card">
         {/* Full-bleed brand video covers the whole card */}
         <ServiceVideo file={service.video} />
         {/* Bottom darken — keeps the two-line overlay legible without

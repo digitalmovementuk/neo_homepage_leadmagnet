@@ -34,7 +34,7 @@ export function FounderNote() {
         <div className="grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-10 lg:gap-16 items-center">
           <Reveal>
             <div className="relative mx-auto lg:mx-0 max-w-[420px] lg:max-w-none">
-              <div className="relative aspect-[4/5] rounded-[28px] sm:rounded-[36px] overflow-hidden bg-surface-2 shadow-[0_30px_80px_-30px_rgba(38,39,47,0.25)]">
+              <div className="neo-glass-media relative aspect-[4/5] rounded-[28px] sm:rounded-[36px] overflow-hidden bg-surface-2 shadow-[0_30px_80px_-30px_rgba(38,39,47,0.25)]">
                 <motion.img
                   src={`${import.meta.env.BASE_URL}brand/raoul-founder.png`}
                   srcSet={`${import.meta.env.BASE_URL}brand/raoul-founder-240.webp 240w, ${import.meta.env.BASE_URL}brand/raoul-founder-426.webp 426w`}

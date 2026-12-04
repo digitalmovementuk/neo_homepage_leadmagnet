@@ -98,7 +98,7 @@ export function Comparison() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.6, ease: EASE_OUT }}
-          className="mt-12 sm:mt-16 rounded-[28px] sm:rounded-[36px] border border-ink/10 bg-white shadow-card overflow-hidden"
+          className="neo-glass-panel mt-12 sm:mt-16 rounded-[28px] sm:rounded-[36px] border border-ink/10 bg-white shadow-card overflow-hidden"
         >
           <table className="w-full border-collapse text-left">
             <caption className="sr-only">{t.comparison.caption}</caption>

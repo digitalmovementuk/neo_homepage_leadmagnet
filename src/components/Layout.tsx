@@ -4,9 +4,11 @@ import { useLenis } from "../lib/useLenis";
 import { Nav } from "./Nav";
 import { Footer } from "./Footer";
 import { StickyCTA } from "./StickyCTA";
+import { MobileGlassNav } from "./MobileGlassNav";
 import { LeadCaptureModal } from "./LeadCaptureModal";
 import { ContactPersons, toneForPath } from "./ContactPersons";
 import { useLang } from "../lib/i18n";
+import "./home-glass.css";
 
 /**
  * Shared chrome around every route — Nav, Footer, sticky CTA and lead-modal
@@ -20,6 +22,7 @@ export function Layout() {
   useLenis();
   const { pathname, hash } = useLocation();
   const { lang } = useLang();
+  const home = pathname === "/";
 
   // On route change without a hash → jump to top.
   // With a hash (e.g. /#contact) → wait one tick for the new page to mount,
@@ -43,7 +46,7 @@ export function Layout() {
   }, [pathname, hash]);
 
   return (
-    <>
+    <div className={home ? "neo-glass-home" : undefined}>
       <Nav />
       <main id="main">
         <Outlet />
@@ -54,8 +57,9 @@ export function Layout() {
         />
       </main>
       <Footer />
-      <StickyCTA />
+      <StickyCTA desktopOnly={home} />
+      {home && <MobileGlassNav />}
       <LeadCaptureModal />
-    </>
+    </div>
   );
 }

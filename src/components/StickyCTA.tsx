@@ -13,7 +13,7 @@ import { useT, useLocalHref } from "../lib/i18n";
  * hero would be redundant. It fades in once the hero has scrolled away and only
  * fades out once the footer is fully visible.
  */
-export function StickyCTA() {
+export function StickyCTA({ desktopOnly = false }: { desktopOnly?: boolean }) {
   const t = useT();
   const localHref = useLocalHref();
   const [show, setShow] = useState(false);
@@ -46,7 +46,7 @@ export function StickyCTA() {
   return (
     <div
       aria-hidden={!show}
-      className="flex fixed inset-x-0 bottom-4 sm:bottom-6 z-40 justify-center px-4 pointer-events-none"
+      className={`${desktopOnly ? "hidden md:flex" : "flex"} fixed inset-x-0 bottom-4 sm:bottom-6 z-40 justify-center px-4 pointer-events-none`}
     >
       <motion.div
         initial={false}
@@ -56,7 +56,7 @@ export function StickyCTA() {
             : { opacity: 0, y: 24, pointerEvents: "none" }
         }
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="flex w-full max-w-[min(640px,calc(100vw-32px))] items-center justify-center gap-3 sm:gap-5 rounded-full bg-white/85 backdrop-blur-xl pl-5 sm:pl-7 pr-2 sm:pr-3 py-2 sm:py-3 border border-white/55 animate-pulse-bar"
+        className="neo-desktop-cta flex w-full max-w-[min(640px,calc(100vw-32px))] items-center justify-center gap-3 sm:gap-5 rounded-full bg-white/85 backdrop-blur-xl pl-5 sm:pl-7 pr-2 sm:pr-3 py-2 sm:py-3 border border-white/55 animate-pulse-bar"
       >
         <p className="text-[13px] sm:text-[14.5px] font-semibold text-ink leading-tight whitespace-nowrap">
           {t.nav.cta}{" "}
