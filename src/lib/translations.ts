@@ -180,7 +180,6 @@ export type Translations = {
       headlinePre: string;
       headlineSoft: string;
       body: string;
-      button: string;
       secondary: string;
     };
   };
@@ -796,7 +795,6 @@ const de: Translations = {
       headlinePre: "Lassen Sie uns",
       headlineSoft: "über Ihr Wachstum reden.",
       body: "Kostenloses Erstgespräch, persönlich vom Gründer. Antwort werktags innerhalb 24 h.",
-      button: "Kostenlose Potenzialanalyse starten",
       secondary: "Erstgespräch vereinbaren",
     },
   },
@@ -2204,7 +2202,6 @@ const en: Translations = {
       headlinePre: "Let's talk",
       headlineSoft: "about your growth.",
       body: "Free intro call, personally with the founder. Reply within 24 h on weekdays.",
-      button: "Start free potential analysis",
       secondary: "Book intro call",
     },
   },

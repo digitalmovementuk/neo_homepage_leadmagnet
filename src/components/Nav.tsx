@@ -28,9 +28,11 @@ export function Nav() {
   const t = useT();
   const localHref = useLocalHref();
   const location = useLocation();
+  const isHome = location.pathname === "/";
   const [surface, setSurface] = useState<Surface>("dark");
   const [scrolled, setScrolled] = useState(false);
   const [compact, setCompact] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const servicesWrapRef = useRef<HTMLDivElement>(null);
@@ -89,6 +91,7 @@ export function Nav() {
       if (hero) {
         const r = hero.getBoundingClientRect();
         setCompact(r.bottom < hero.offsetHeight * 0.5);
+        if (isHome) setPastHero(r.bottom <= NAV_BAND);
       }
     };
 
@@ -113,7 +116,7 @@ export function Nav() {
       observer?.disconnect();
       if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [isHome]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -309,12 +312,14 @@ export function Nav() {
           <div className="flex items-center gap-2 sm:gap-3">
             <LanguagePicker surface={surface} compact={compact} />
 
-            <Link
-              to={{ pathname: "/", hash: "#contact" }}
-              className={`hidden md:inline-flex ${ctaCls}`}
-            >
-              {t.nav.cta} <ArrowRight size={13} />
-            </Link>
+            {(!isHome || pastHero) && (
+              <Link
+                to={{ pathname: "/", hash: "#contact" }}
+                className={`hidden md:inline-flex ${ctaCls}`}
+              >
+                {t.nav.cta} <ArrowRight size={13} />
+              </Link>
+            )}
 
             <button
               className={`md:hidden grid h-10 w-10 place-items-center rounded-pill border backdrop-blur transition-colors ${hamburgerCls}`}

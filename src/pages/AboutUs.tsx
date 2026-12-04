@@ -1,16 +1,14 @@
 import { useMemo, useRef } from "react";
-import { Link } from "react-router-dom";
 import {
   motion,
   useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ArrowRight, Compass, Heart, MapPin, Sparkles, Target } from "lucide-react";
+import { ArrowRight, Compass, Heart, MapPin, Target } from "lucide-react";
 import { Reveal } from "../lib/Reveal";
-import { useT, useLang } from "../lib/i18n";
+import { useT, useLang, useLocalHref } from "../lib/i18n";
 import { useDocumentHead } from "../lib/useDocumentHead";
-import { useSeoModal } from "../lib/seoModal";
 import { PlatformTrustStrip } from "../components/PlatformTrustStrip";
 import { aboutPageJsonLd } from "../content/route-jsonld";
 import { AuthorByline } from "../components/AuthorByline";
@@ -35,7 +33,6 @@ const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 export function AboutUs() {
   const t = useT();
   const { lang } = useLang();
-  const { openSeo } = useSeoModal();
 
   const jsonLd = useMemo(
     () => aboutPageJsonLd(t.about.meta.title, t.about.meta.description, lang === "en"),
@@ -60,7 +57,7 @@ export function AboutUs() {
       <Studio />
       <HowWeWork />
       <AuthorByline />
-      <AboutCTA onOpenSeo={openSeo} />
+      <AboutCTA />
     </>
   );
 }
@@ -553,8 +550,9 @@ function HowWeWork() {
 /*  Final CTA                                                        */
 /* ────────────────────────────────────────────────────────────── */
 
-function AboutCTA({ onOpenSeo }: { onOpenSeo: () => void }) {
+function AboutCTA() {
   const t = useT();
+  const localHref = useLocalHref();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -620,21 +618,13 @@ function AboutCTA({ onOpenSeo }: { onOpenSeo: () => void }) {
             </p>
           </Reveal>
           <Reveal delay={0.22}>
-            <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <button
-                type="button"
-                onClick={onOpenSeo}
+            <div className="mt-9 flex flex-col items-stretch justify-center sm:flex-row sm:items-center">
+              <a
+                href={localHref("/#contact-form")}
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#F05F22] px-6 py-3.5 text-[14px] font-semibold text-white shadow-[0_18px_44px_rgba(240,95,34,0.34)] transition-colors hover:bg-[#F15F2B] sm:text-[14.5px]"
               >
-                <Sparkles size={15} strokeWidth={2.4} />
-                {t.about.cta.button}
-              </button>
-              <Link
-                to={{ pathname: "/", hash: "#contact" }}
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 bg-white/[0.06] px-6 py-3.5 text-[14px] font-medium text-white backdrop-blur-md transition-colors hover:bg-white/[0.12] sm:text-[14.5px]"
-              >
                 {t.about.cta.secondary} <ArrowRight size={14} strokeWidth={2.2} />
-              </Link>
+              </a>
             </div>
           </Reveal>
         </div>

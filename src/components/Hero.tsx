@@ -1,11 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Pause, Play, Sparkles } from "lucide-react";
+import { ArrowRight, Pause, Play } from "lucide-react";
 import { useT, useLang } from "../lib/i18n";
-import { useSeoModal } from "../lib/seoModal";
 import { KUNUNU_REVIEWS_URL, PROVENEXPERT_PROFILE_URL } from "../content/platforms";
 import { PlatformBadges } from "./PlatformBadges";
-import { HeroForm } from "./HeroForm";
 
 const AUTOPLAY_MS = 8000;
 
@@ -21,18 +19,13 @@ type HeroSlide = {
 /**
  * Hero — auto-advancing full-bleed carousel (mirrors ServicesCarousel).
  * Three slides crossfade through hero copy variants; each slide is a
- * full-viewport-width scene with its own brand video, gradient masks,
- * and the CTA cluster pinned bottom-right (desktop) or below the headline
- * (mobile). Auto-advances every 8 s; hover pauses; arrow keys navigate.
+ * full-viewport-width scene with its own brand video and gradient masks.
+ * Auto-advances every 8 s; hover pauses; arrow keys navigate.
  */
 export function Hero() {
   const t = useT();
   const { lang } = useLang();
-  const { openSeo } = useSeoModal();
-  const seoLabel =
-    lang === "en"
-      ? "Start free potential analysis"
-      : "Kostenlose Potenzialanalyse starten";
+  const ctaLabel = t.hero.priceLine;
 
   // Three slides — one per headline service. Slide 1 is the brand hero;
   // slides 2 and 3 spotlight specific services using copy from t.services.
@@ -75,13 +68,12 @@ export function Hero() {
   const slideRefs = useRef<(HTMLElement | null)[]>([]);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const sectionRef = useRef<HTMLElement>(null);
-  const shellRef = useRef<HTMLDivElement>(null);
   const badgesRef = useRef<HTMLDivElement>(null);
 
   // "Gesehen auf" / "As seen on" band sits above the dots; the slide copy keeps its distance via --hb (badge block height).
   useEffect(() => {
     const el = badgesRef.current;
-    const sec = shellRef.current;
+    const sec = sectionRef.current;
     if (!el || !sec || typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(() => sec.style.setProperty("--hb", `${Math.ceil(el.offsetHeight)}px`));
     ro.observe(el);
@@ -173,13 +165,11 @@ export function Hero() {
   };
 
   return (
-    // Hero-Hülle 26.11.2026: trägt --hb (Höhe der „Gesehen auf"-Leiste), damit Hero-Text und Erstgespräch-Formular denselben Abstand nutzen.
-    <div ref={shellRef} className="hero-shell relative [--hb:134px] sm:[--hb:163px] md:[--hb:134px]">
     <section
       ref={sectionRef}
       id="top"
       data-surface="dark"
-      className="surface-dark relative isolate h-[max(100svh,700px)] min-h-[100svh] w-screen overflow-hidden md:h-[100svh]"
+      className="surface-dark relative isolate h-[max(100svh,700px)] min-h-[100svh] w-screen overflow-hidden [--hb:134px] sm:[--hb:163px] md:h-[100svh] md:[--hb:134px]"
       aria-roledescription="carousel"
       aria-label={lang === "en" ? "Hero carousel" : "Hero-Karussell"}
     >
@@ -206,8 +196,8 @@ export function Hero() {
             slide={slide}
             index={i}
             isActive={i === activeIdx}
-            seoLabel={seoLabel}
-            onOpenSeo={openSeo}
+            isEN={isEN}
+            ctaLabel={ctaLabel}
             slideRef={(el) => {
               slideRefs.current[i] = el;
             }}
@@ -222,7 +212,7 @@ export function Hero() {
         type="button"
         onClick={togglePlay}
         aria-label={paused ? t.hero.playLabel : t.hero.pauseLabel}
-        className="nh-pause absolute right-5 top-[max(16vh,140px)] z-20 grid h-9 w-9 place-items-center rounded-full border border-white/18 bg-black/24 text-white backdrop-blur-md transition hover:bg-black/36 sm:right-8 sm:h-10 sm:w-10 lg:right-10"
+        className="absolute right-5 top-[92px] z-20 grid h-9 w-9 place-items-center rounded-full border border-white/18 bg-black/24 text-white backdrop-blur-md transition hover:bg-black/36 sm:right-8 sm:h-10 sm:w-10 lg:right-10"
       >
         {paused ? <Play size={13} fill="white" /> : <Pause size={12} fill="white" />}
       </button>
@@ -247,69 +237,35 @@ export function Hero() {
         ref={badgesRef}
         className="pointer-events-none absolute inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-20 sm:bottom-[84px]"
       >
-        <div className="relative mx-auto flex w-full max-w-[1512px] items-center gap-3 px-5 sm:px-8 lg:px-12 xl:block 2xl:px-0">
-          <div className="pointer-events-auto flex w-[148px] shrink-0 flex-col items-center gap-1 min-[380px]:w-[178px] sm:w-[192px] xl:absolute xl:bottom-full xl:left-[382px] xl:mb-5 xl:w-auto xl:flex-row xl:gap-3">
-            <a
-              href={PROVENEXPERT_PROFILE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={isEN
-                ? "ProvenExpert: 5 out of 5 stars and 100% recommended"
-                : "ProvenExpert: 5 von 5 Sternen und 100 % Empfehlungen"}
-              className="block w-[108px] rounded-lg pb-0.5 text-center drop-shadow-[0_2px_5px_rgba(0,0,0,0.6)] outline-offset-4 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white min-[380px]:w-[120px] sm:w-[140px] xl:w-[156px]"
-            >
-              <span className="relative block" aria-hidden="true">
-                <img
-                  src={`${import.meta.env.BASE_URL}logos/platforms/provenexpert-seal-${isEN ? "en" : "de"}.png`}
-                  alt=""
-                  width={300}
-                  height={218}
-                  className="block h-auto w-full"
-                />
-                <span className="absolute inset-x-[12%] top-[72%] flex h-[17%] items-center justify-center whitespace-nowrap bg-[#0db1cd] text-[8px] font-extrabold leading-none text-[#061c24] sm:text-[10px] xl:text-[11px]">
-                  {isEN ? "100% RECOMMENDED" : "100 % EMPFOHLEN"}
-                </span>
-              </span>
-              <span aria-hidden="true" className="block text-[16px] leading-5 tracking-[0.12em] text-[#f2d784] xl:text-[20px] xl:leading-6">★★★★★</span>
-            </a>
-            <a
-              href={KUNUNU_REVIEWS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={isEN
-                ? "kununu Top Company and Open Company for NEO THE AGENCY"
-                : "kununu Top Company und Open Company für NEO THE AGENCY"}
-              className="grid w-full grid-cols-2 items-center gap-1 rounded-md outline-offset-4 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white xl:w-[248px] xl:gap-2"
-            >
-              <img
-                src={`${import.meta.env.BASE_URL}logos/platforms/kununu-top-company.jpg`}
-                alt=""
-                width={280}
-                height={185}
-                className="block h-auto w-full rounded-md shadow-lg"
-              />
-              <img
-                src={`${import.meta.env.BASE_URL}logos/platforms/kununu-open-company.jpg`}
-                alt=""
-                width={280}
-                height={185}
-                className="block h-auto w-full rounded-md shadow-lg"
-              />
-            </a>
-          </div>
+        <div className="mx-auto flex w-full max-w-[1512px] items-center gap-3 px-5 sm:px-8 lg:px-12 2xl:px-0">
+          <a
+            href={KUNUNU_REVIEWS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={isEN
+              ? "kununu Top Company and Open Company for NEO THE AGENCY"
+              : "kununu Top Company und Open Company für NEO THE AGENCY"}
+            className="pointer-events-auto grid w-[148px] shrink-0 grid-cols-2 items-center gap-1 rounded-md outline-offset-4 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white min-[380px]:w-[178px] sm:w-[192px] xl:w-[248px] xl:gap-2"
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}logos/platforms/kununu-top-company.jpg`}
+              alt=""
+              width={280}
+              height={185}
+              className="block h-auto w-full rounded-md shadow-lg"
+            />
+            <img
+              src={`${import.meta.env.BASE_URL}logos/platforms/kununu-open-company.jpg`}
+              alt=""
+              width={280}
+              height={185}
+              className="block h-auto w-full rounded-md shadow-lg"
+            />
+          </a>
           <PlatformBadges className="pointer-events-auto flex-1" />
         </div>
       </div>
     </section>
-      {/* Erstgespräch-Formular: ab 1024 px rechts im Hero, darunter als dunkles Band direkt unter dem Hero. */}
-      <div className="form-band">
-        <div className="form-slot">
-          <div className="nhf-wrap mx-auto w-full max-w-[1512px] px-5 sm:px-8 lg:px-12 2xl:px-0">
-            <HeroForm />
-          </div>
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -317,16 +273,16 @@ const HeroSlideView = ({
   slide,
   index,
   isActive,
-  seoLabel,
-  onOpenSeo,
+  isEN,
+  ctaLabel,
   slideRef,
   videoRef,
 }: {
   slide: HeroSlide;
   index: number;
   isActive: boolean;
-  seoLabel: string;
-  onOpenSeo: () => void;
+  isEN: boolean;
+  ctaLabel: string;
   slideRef: (el: HTMLElement | null) => void;
   videoRef: (el: HTMLVideoElement | null) => void;
 }) => {
@@ -362,8 +318,8 @@ const HeroSlideView = ({
       </div>
 
       <div className="absolute inset-x-0 bottom-0 z-10">
-        <div className="mx-auto w-full max-w-[1512px] px-5 pb-[calc(var(--hb)+80px+env(safe-area-inset-bottom))] sm:px-8 sm:pb-[calc(var(--hb)+108px)] lg:px-12 lg:pb-[calc(var(--hb)+112px)] 2xl:px-0">
-          <div className="grid items-end gap-5 md:max-w-[680px] lg:max-w-[min(680px,calc(100%-460px))]">
+        <div className="mx-auto w-full max-w-[1512px] px-5 pb-[calc(var(--hb)+80px+env(safe-area-inset-bottom))] max-[359px]:px-3 max-[359px]:pb-[calc(var(--hb)+74px+env(safe-area-inset-bottom))] sm:px-8 sm:pb-[calc(var(--hb)+108px)] lg:px-12 lg:pb-[calc(var(--hb)+112px)] 2xl:px-0">
+          <div className="grid items-end gap-5 md:max-w-[680px]">
             <div className="flex w-full flex-col items-center text-center md:items-start md:text-left">
               <HeadWrap className="flex w-full flex-col items-center md:items-start">
               <motion.span
@@ -371,7 +327,7 @@ const HeroSlideView = ({
                 initial={false}
                 animate={{ opacity: isActive ? 1 : 0.4, y: 0 }}
                 transition={{ duration: 0.5, delay: isActive ? 0.15 : 0 }}
-                className="block text-[10.5px] font-bold uppercase tracking-[0.26em] text-white sm:text-[12px]"
+                className="block text-[10.5px] font-bold uppercase tracking-[0.26em] text-white max-[359px]:tracking-[0.16em] sm:text-[12px]"
               >
                 {slide.eyebrow}
               </motion.span>{" "}
@@ -381,12 +337,11 @@ const HeroSlideView = ({
                 initial={false}
                 animate={{ opacity: isActive ? 1 : 0.4, y: 0 }}
                 transition={{ duration: 0.6, delay: isActive ? 0.25 : 0, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-3 block max-w-[340px] text-white sm:mt-4 md:mt-5 md:max-w-[680px]"
+                className="mt-3 block max-w-[340px] text-white max-[359px]:mt-2 sm:mt-4 md:mt-5 md:max-w-[680px]"
               >
                 <span
-                  className="nh-top balance block"
+                  className="nh-top balance block text-[clamp(28px,min(4.6vw,7svh),72px)] max-[359px]:text-[24px]"
                   style={{
-                    fontSize: "clamp(28px, 4.6vw, 72px)",
                     lineHeight: "1.04",
                     letterSpacing: "-0.035em",
                     fontWeight: 700,
@@ -414,7 +369,7 @@ const HeroSlideView = ({
                 initial={false}
                 animate={{ opacity: isActive ? 1 : 0.3, y: 0 }}
                 transition={{ duration: 0.6, delay: isActive ? 0.4 : 0 }}
-                className="nh-sub mt-3 max-w-[38ch] text-[13.5px] leading-snug text-white/72 sm:mt-5 sm:text-[15px] sm:leading-relaxed sm:text-white/68 lg:max-w-[54ch] lg:text-[16px]"
+                className="nh-sub mt-3 max-w-[38ch] text-[13.5px] leading-snug text-white/72 max-[359px]:mt-2 max-[359px]:text-[13px] max-[359px]:leading-[1.32] sm:mt-5 sm:text-[15px] sm:leading-relaxed sm:text-white/68 lg:max-w-[54ch] lg:text-[16px] [@media(min-width:1024px)_and_(max-height:800px)]:hidden"
               >
                 {slide.sub}
               </motion.p>
@@ -431,32 +386,40 @@ const HeroSlideView = ({
                 initial={false}
                 animate={{ opacity: isActive ? 1 : 0.3, y: 0 }}
                 transition={{ duration: 0.6, delay: isActive ? 0.55 : 0 }}
-                className="mt-5 flex w-full flex-col items-center gap-2.5 md:hidden"
+                className="mt-5 flex max-w-full flex-col items-center gap-2.5 max-[359px]:mt-4"
               >
-                <button
-                  type="button"
-                  onClick={onOpenSeo}
+                <a
+                  href="#contact-form"
+                  tabIndex={isActive ? undefined : -1}
                   className="inline-flex min-h-11 max-w-full items-center justify-center gap-1.5 rounded-full bg-brand-button px-5 py-2.5 text-center text-[14px] font-semibold text-white shadow-[0_8px_24px_rgba(217,18,127,0.30)] transition hover:brightness-[0.92]"
                 >
-                  <Sparkles size={14} strokeWidth={2.4} />
-                  {seoLabel}
-                </button>
-              </motion.div>
-
-              <motion.div
-                initial={false}
-                animate={{ opacity: isActive ? 1 : 0.3, y: 0 }}
-                transition={{ duration: 0.6, delay: isActive ? 0.55 : 0 }}
-                className="nhf-cta mt-5 hidden md:inline-flex lg:mt-6"
-              >
-                <button
-                  type="button"
-                  onClick={onOpenSeo}
-                  className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-brand-button px-5 py-2.5 text-[14px] font-semibold text-white transition hover:-translate-y-0.5 hover:brightness-[0.92]"
+                  {ctaLabel}
+                  <ArrowRight size={14} strokeWidth={2.4} aria-hidden />
+                </a>
+                <a
+                  href={PROVENEXPERT_PROFILE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tabIndex={isActive ? undefined : -1}
+                  aria-label={isEN
+                    ? "ProvenExpert: 5 out of 5 stars and 100% recommended"
+                    : "ProvenExpert: 5 von 5 Sternen und 100 % Empfehlungen"}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-md drop-shadow-[0_2px_5px_rgba(0,0,0,0.6)] outline-offset-4 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                 >
-                  <Sparkles size={14} strokeWidth={2.4} />
-                  {seoLabel}
-                </button>
+                  <img
+                    src={`${import.meta.env.BASE_URL}logos/platforms/provenexpert-seal-${isEN ? "en" : "de"}.png`}
+                    alt=""
+                    width={300}
+                    height={218}
+                    className="h-auto w-[60px]"
+                  />
+                  <span aria-hidden="true" className="flex flex-col items-start gap-0.5">
+                    <span className="text-[17px] leading-none tracking-[0.1em] text-[#f2d784]">★★★★★</span>
+                    <span className="text-[10px] font-semibold text-white/80">
+                      {isEN ? "100% recommended" : "100 % empfohlen"}
+                    </span>
+                  </span>
+                </a>
               </motion.div>
             </div>
 

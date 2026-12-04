@@ -14,7 +14,7 @@
  *        Seitenmoduls; legalHeads liefern Beschreibung und JSON-LD der Rechtsseiten.
  *   v1.3 (24.11.2026) routeHeads: Titel und Beschreibung der drei Leistungsseiten und von /uber-uns
  *        (aus translations.de), damit das Prerender-Skript ihnen eine eigene Canonical gibt.
- *   v1.2 (19.11.2026) Dieselben Provider wie src/main.tsx (LeadModal, SeoModal), damit Hydrierung passt.
+ *   v1.2 (19.11.2026) Dieselben Provider wie src/main.tsx, damit Hydrierung passt.
  *   v1.1 (19.11.2026) progressiveChunkSize: Infinity, damit der Seiteninhalt
  *        direkt im HTML steht (sonst lagert React ihn ans Ende aus und blendet
  *        ihn erst per Skript ein; das kostete auf dem Handy ~1 s LCP).
@@ -26,7 +26,6 @@ import { StaticRouter } from "react-router-dom/server";
 import { AppRoutes, BASE } from "./App";
 import { LanguageProvider } from "./lib/i18n";
 import { LeadModalProvider } from "./lib/leadModal";
-import { SeoModalProvider } from "./lib/seoModal";
 import { buildSeoJsonLd, seoHead } from "./content/seo-head";
 import { seoDe } from "./content/seo-de";
 import { translations } from "./lib/translations";
@@ -117,11 +116,9 @@ export async function renderPage(location: string, lang: Lang = "de"): Promise<s
     <StrictMode>
       <LanguageProvider initialLang={lang}>
         <LeadModalProvider>
-          <SeoModalProvider>
-            <StaticRouter basename={lang === "en" ? `${BASE}${EN_PREFIX}` : BASE} location={location}>
-              <AppRoutes />
-            </StaticRouter>
-          </SeoModalProvider>
+          <StaticRouter basename={lang === "en" ? `${BASE}${EN_PREFIX}` : BASE} location={location}>
+            <AppRoutes />
+          </StaticRouter>
         </LeadModalProvider>
       </LanguageProvider>
     </StrictMode>,

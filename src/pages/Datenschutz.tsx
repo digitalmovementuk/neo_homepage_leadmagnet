@@ -63,18 +63,7 @@ export function Datenschutz() {
         </p>
       </LegalSection>
 
-      <LegalSection title="6. Kostenlose SEO-Analyse">
-        <p>
-          Nutzen Sie die SEO-Analyse, senden wir die eingegebene Domain und Ihre Angaben zu
-          Branche und Kennzahlen an eine Serverfunktion bei Vercel. Diese ruft öffentlich verfügbare
-          Ranking-Daten bei Semrush Inc., 800 Boylston Street, Suite 2475, Boston, MA 02199, USA, ab.
-          An Semrush wird nur die Domain beziehungsweise werden nur Suchbegriffe übermittelt, keine
-          Angaben zu Ihrer Person. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, weil Sie die Analyse
-          anfordern. Die Ergebnisse werden nicht dauerhaft gespeichert.
-        </p>
-      </LegalSection>
-
-      <LegalSection title="7. Links zu anderen Websites">
+      <LegalSection title="6. Links zu anderen Websites">
         <p>
           Wir verlinken auf Instagram, Google und Websites unserer Kunden. Daten werden erst übertragen,
           wenn Sie einen solchen Link anklicken. Ab dann gelten die Datenschutzhinweise des jeweiligen
@@ -82,7 +71,7 @@ export function Datenschutz() {
         </p>
       </LegalSection>
 
-      <LegalSection title="8. Ihre Rechte">
+      <LegalSection title="7. Ihre Rechte">
         <p>
           Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17),
           Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch
@@ -96,7 +85,7 @@ export function Datenschutz() {
         </p>
       </LegalSection>
 
-      <p className="text-[14px] text-ink-muted">Stand: November 2026</p>
+      <p className="text-[14px] text-ink-muted">Stand: Dezember 2026</p>
     </LegalPage>
   );
 }

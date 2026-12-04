@@ -5,7 +5,6 @@ import { Nav } from "./Nav";
 import { Footer } from "./Footer";
 import { StickyCTA } from "./StickyCTA";
 import { LeadCaptureModal } from "./LeadCaptureModal";
-import { SeoAnalyserModal } from "./SeoAnalyserModal";
 import { ContactPersons, toneForPath } from "./ContactPersons";
 import { useLang } from "../lib/i18n";
 
@@ -57,7 +56,6 @@ export function Layout() {
       <Footer />
       <StickyCTA />
       <LeadCaptureModal />
-      <SeoAnalyserModal />
     </>
   );
 }

@@ -3,7 +3,6 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import App, { BASE } from "./App";
 import { LanguageProvider, langFromPath } from "./lib/i18n";
 import { LeadModalProvider } from "./lib/leadModal";
-import { SeoModalProvider } from "./lib/seoModal";
 import "./index.css";
 
 // Sprache aus der Adresse: /en/... = Englisch, sonst Deutsch (passt zum vorgerenderten HTML).
@@ -13,9 +12,7 @@ const tree = (
   <StrictMode>
     <LanguageProvider initialLang={initialLang}>
       <LeadModalProvider>
-        <SeoModalProvider>
-          <App />
-        </SeoModalProvider>
+        <App />
       </LeadModalProvider>
     </LanguageProvider>
   </StrictMode>
