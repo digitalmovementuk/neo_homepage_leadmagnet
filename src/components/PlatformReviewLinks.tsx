@@ -1,5 +1,6 @@
 /**
- * Bewertungsblock im Fußbereich · v1.7 (26.11.2026)
+ * Bewertungsblock im Fußbereich
+ * kununu verlinkt auf Arbeitgeberbewertungen. Die anderen Karten verlinken auf Kundenbewertungen.
  * v1.7: GoodFirms dazu (elf Karten). Karten laufen als mittig umbrechende Reihe: mobil zwei je Reihe (die elfte
  *   steht mittig), ab lg vier, ab xl sechs (6 + 5, zweite Reihe mittig).
  * v1.6: zehn Karten ohne Einzelkarte: mobil und Tablet zwei Spalten (letzte Reihe DesignRush | Facebook),
@@ -18,7 +19,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { FOUNDER_LINKEDIN, PLATFORMS, SOCIALS, type Platform, type Social } from "../content/platforms";
 
-const REVIEW_PLATFORMS = PLATFORMS.filter((p) => p.hasReviewForm);
+const REVIEW_PLATFORMS = PLATFORMS.filter((p) => p.hasReviewForm || p.footerAction === "employer-reviews");
 
 const CARD_H: Partial<Record<Platform["key"], string>> = {
   wlw: "h-[26px]",
@@ -122,37 +123,46 @@ export function PlatformReviewLinks({ forceDe }: { forceDe?: boolean }) {
         </div>
 
         <ul className="flex w-full max-w-[520px] flex-wrap justify-center gap-3 lg:max-w-none">
-          {REVIEW_PLATFORMS.map((p) => (
-            <li key={p.key} className="w-[calc((100%-12px)/2)] lg:w-[calc((100%-36px)/4)] xl:w-[calc((100%-60px)/6)]">
-              <a
-                href={p.reviewUrl}
-                target="_blank"
-                rel="noopener"
-                aria-label={
-                  en
-                    ? `Write a review for NEO THE AGENCY on ${p.name} (opens in a new tab)`
-                    : `NEO THE AGENCY auf ${p.name} bewerten (öffnet in neuem Tab)`
-                }
-                className="group flex h-full flex-col items-center justify-between gap-4 rounded-2xl border border-ink/10 bg-white px-3 py-5 text-center transition-colors hover:border-ink/30"
-              >
-                <span className="flex h-7 items-center">
-                  <img
-                    src={`${import.meta.env.BASE_URL}${p.logo}`}
-                    alt={en ? p.altEn : p.altDe}
-                    width={p.width}
-                    height={p.height}
-                    loading="eager"
-                    decoding="async"
-                    className={`w-auto ${CARD_H[p.key] ?? "h-[20px]"}`}
-                  />
-                </span>
-                <span className="inline-flex items-center gap-1 whitespace-nowrap text-[12px] font-semibold text-ink-soft group-hover:text-ink">
-                  {en ? "Write a review" : "Bewertung schreiben"}
-                  <ArrowUpRight size={13} aria-hidden />
-                </span>
-              </a>
-            </li>
-          ))}
+          {REVIEW_PLATFORMS.map((p) => {
+            const employerReviews = p.footerAction === "employer-reviews";
+            const label = en
+              ? (employerReviews ? "Employer reviews" : "Write a review")
+              : (employerReviews ? "Arbeitgeberprofil" : "Bewertung schreiben");
+            const action = en
+              ? (employerReviews
+                ? `Read employer reviews for NEO THE AGENCY on ${p.name}`
+                : `Write a review for NEO THE AGENCY on ${p.name}`)
+              : (employerReviews
+                ? `Arbeitgeberbewertungen für NEO THE AGENCY auf ${p.name} lesen`
+                : `NEO THE AGENCY auf ${p.name} bewerten`);
+            return (
+              <li key={p.key} className="w-[calc((100%-12px)/2)] lg:w-[calc((100%-36px)/4)] xl:w-[calc((100%-60px)/6)]">
+                <a
+                  href={p.reviewUrl}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`${action} (${en ? "opens in a new tab" : "öffnet in neuem Tab"})`}
+                  className="group flex h-full flex-col items-center justify-between gap-4 rounded-2xl border border-ink/10 bg-white px-3 py-5 text-center transition-colors hover:border-ink/30"
+                >
+                  <span className="flex h-7 items-center">
+                    <img
+                      src={`${import.meta.env.BASE_URL}${p.logo}`}
+                      alt={en ? p.altEn : p.altDe}
+                      width={p.width}
+                      height={p.height}
+                      loading="eager"
+                      decoding="async"
+                      className={`w-auto ${CARD_H[p.key] ?? "h-[20px]"}`}
+                    />
+                  </span>
+                  <span className="inline-flex items-center gap-1 whitespace-nowrap text-[12px] font-semibold text-ink-soft group-hover:text-ink">
+                    {label}
+                    <ArrowUpRight size={13} aria-hidden />
+                  </span>
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

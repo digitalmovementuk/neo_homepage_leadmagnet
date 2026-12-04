@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Pause, Play, Sparkles } from "lucide-react";
 import { useT, useLang } from "../lib/i18n";
 import { useSeoModal } from "../lib/seoModal";
+import { KUNUNU_REVIEWS_URL, PROVENEXPERT_PROFILE_URL } from "../content/platforms";
 import { PlatformBadges } from "./PlatformBadges";
 import { HeroForm } from "./HeroForm";
 
@@ -246,8 +247,48 @@ export function Hero() {
         ref={badgesRef}
         className="pointer-events-none absolute inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-20 sm:bottom-[84px]"
       >
-        <div className="mx-auto w-full max-w-[1512px] px-5 sm:px-8 lg:px-12 2xl:px-0">
-          <PlatformBadges className="pointer-events-auto" />
+        <div className="relative mx-auto flex w-full max-w-[1512px] items-center gap-3 px-5 sm:px-8 lg:block lg:px-12 2xl:px-0">
+          <div className="pointer-events-auto flex w-[108px] shrink-0 flex-col items-center gap-1 min-[380px]:w-[120px] sm:w-[140px] lg:absolute lg:bottom-full lg:left-[382px] lg:mb-5 lg:w-auto lg:flex-row lg:gap-2 xl:gap-3">
+            <a
+              href={PROVENEXPERT_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={isEN
+                ? "ProvenExpert: 5 out of 5 stars and 100% recommended from 2 customer reviews"
+                : "ProvenExpert: 5 von 5 Sternen und 100 % Empfehlungen aus 2 Kundenbewertungen"}
+              className="block w-full rounded-lg bg-black/55 pb-0.5 text-center shadow-lg outline-offset-4 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white lg:w-[94px] xl:w-[156px]"
+            >
+              <span className="relative block" aria-hidden="true">
+                <img
+                  src={`${import.meta.env.BASE_URL}logos/platforms/provenexpert-seal-${isEN ? "en" : "de"}.png`}
+                  alt=""
+                  width={300}
+                  height={218}
+                  className="block h-auto w-full"
+                />
+                <span className="absolute inset-x-[12%] top-[72%] flex h-[17%] items-center justify-center whitespace-nowrap bg-[#0db1cd] text-[8px] font-extrabold leading-none text-[#061c24] sm:text-[10px] lg:text-[7px] xl:text-[11px]">
+                  {isEN ? "100% RECOMMENDED" : "100 % EMPFOHLEN"}
+                </span>
+              </span>
+              <span aria-hidden="true" className="block text-[16px] leading-5 tracking-[0.12em] text-[#f2d784] xl:text-[20px] xl:leading-6">★★★★★</span>
+            </a>
+            <a
+              href={KUNUNU_REVIEWS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={isEN ? "NEO THE AGENCY employer reviews on kununu" : "Arbeitgeberbewertungen für NEO THE AGENCY auf kununu"}
+              className="grid h-11 w-full max-w-[110px] place-items-center rounded-xl border border-white/30 bg-white/95 shadow-lg outline-offset-4 transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white lg:w-[78px] xl:w-[110px]"
+            >
+              <img
+                src={`${import.meta.env.BASE_URL}logos/platforms/kununu.svg`}
+                alt=""
+                width={116}
+                height={30}
+                className="h-auto w-[72px] lg:w-[60px] xl:w-[78px]"
+              />
+            </a>
+          </div>
+          <PlatformBadges className="pointer-events-auto flex-1" />
         </div>
       </div>
     </section>

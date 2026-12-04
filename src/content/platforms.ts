@@ -42,14 +42,17 @@
 
 export const ORG_ID = "https://www.neotheagency.de/#organization";
 export const PERSON_ID = "https://www.neotheagency.de/#raoul-mueller";
+export const PROVENEXPERT_PROFILE_URL = "https://www.provenexpert.com/de-de/neo-the-agency/";
+export const KUNUNU_REVIEWS_URL = "https://www.kununu.com/de/neo-the-agency/kommentare";
 
 export type Platform = {
-  key: "trustpilot" | "provenexpert" | "sortlist" | "wlw" | "hotfrog" | "showmelocal" | "tupalo" | "11880" | "branchenbuchdeutschland" | "clutch" | "designrush" | "goodfirms" | "facebook";
+  key: "trustpilot" | "provenexpert" | "sortlist" | "wlw" | "hotfrog" | "showmelocal" | "tupalo" | "11880" | "branchenbuchdeutschland" | "clutch" | "designrush" | "goodfirms" | "facebook" | "kununu";
   name: string;
   profileUrl: string;
   reviewUrl: string;
   /** true, wenn die Plattform eine eigene Seite zum Bewerten hat */
   hasReviewForm: boolean;
+  footerAction?: "employer-reviews";
   logo: string;
   logoWhite: string;
   width: number;
@@ -83,7 +86,7 @@ export const PLATFORMS: Platform[] = [
     name: "ProvenExpert",
     profileUrl: "https://www.provenexpert.com/neo-the-agency/",
     reviewUrl: "https://www.provenexpert.com/neo-the-agency/582u/",
-    sameAsUrl: "https://www.provenexpert.com/de-de/neo-the-agency/",
+    sameAsUrl: PROVENEXPERT_PROFILE_URL,
     hasReviewForm: true,
     logo: "logos/platforms/provenexpert.svg",
     logoWhite: "logos/platforms/provenexpert-white.svg",
@@ -236,6 +239,22 @@ export const PLATFORMS: Platform[] = [
     height: 158,
     altDe: "Facebook Logo",
     altEn: "Facebook logo",
+  },
+  {
+    key: "kununu",
+    name: "kununu",
+    profileUrl: "https://www.kununu.com/de/neo-the-agency",
+    reviewUrl: KUNUNU_REVIEWS_URL,
+    hasReviewForm: false,
+    footerAction: "employer-reviews",
+    showInHero: false,
+    inSameAs: false,
+    logo: "logos/platforms/kununu.svg",
+    logoWhite: "logos/platforms/kununu-white.svg",
+    width: 116,
+    height: 30,
+    altDe: "kununu Logo",
+    altEn: "kununu logo",
   },
 ];
 
