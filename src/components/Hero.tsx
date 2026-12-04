@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 import { useT, useLang } from "../lib/i18n";
-import { KUNUNU_REVIEWS_URL } from "../content/platforms";
+import { KUNUNU_REVIEWS_URL, PROVENEXPERT_PROFILE_URL } from "../content/platforms";
 import { HeroForm } from "./HeroForm";
 import { PlatformBadges } from "./PlatformBadges";
 
@@ -239,31 +239,56 @@ export function Hero() {
           ref={badgesRef}
           className="pointer-events-none absolute inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom))] z-20 sm:bottom-[84px]"
         >
-          <div className="mx-auto flex w-full max-w-[1512px] items-center gap-3 px-5 sm:px-8 lg:px-12 2xl:px-0">
-            <a
-              href={KUNUNU_REVIEWS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={isEN
-                ? "kununu Top Company and Open Company for NEO THE AGENCY"
-                : "kununu Top Company und Open Company für NEO THE AGENCY"}
-              className="pointer-events-auto grid w-[148px] shrink-0 grid-cols-2 items-center gap-1 rounded-md outline-offset-4 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white min-[380px]:w-[178px] sm:w-[192px] xl:w-[248px] xl:gap-2"
-            >
-              <img
-                src={`${import.meta.env.BASE_URL}logos/platforms/kununu-top-company.jpg`}
-                alt=""
-                width={280}
-                height={185}
-                className="block h-auto w-full rounded-md shadow-lg"
-              />
-              <img
-                src={`${import.meta.env.BASE_URL}logos/platforms/kununu-open-company.jpg`}
-                alt=""
-                width={280}
-                height={185}
-                className="block h-auto w-full rounded-md shadow-lg"
-              />
-            </a>
+          <div className="mx-auto flex w-full max-w-[1512px] flex-col items-center gap-3 px-5 sm:px-8 md:flex-row lg:px-12 2xl:px-0">
+            <div className="pointer-events-auto grid w-full max-w-[360px] shrink-0 grid-cols-[1.1fr_1fr_1fr] items-center gap-2 md:w-[288px] lg:w-[336px] xl:w-[360px]">
+              <a
+                href={PROVENEXPERT_PROFILE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={isEN
+                  ? "ProvenExpert: 5 out of 5 stars and 100% recommended"
+                  : "ProvenExpert: 5 von 5 Sternen und 100 % Empfehlungen"}
+                className="block rounded-md text-center drop-shadow-[0_2px_5px_rgba(0,0,0,0.6)] outline-offset-4 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+              >
+                <span className="relative block" aria-hidden="true">
+                  <img
+                    src={`${import.meta.env.BASE_URL}logos/platforms/provenexpert-seal-${isEN ? "en" : "de"}.png`}
+                    alt=""
+                    width={300}
+                    height={218}
+                    className="block h-auto w-full"
+                  />
+                  <span className="absolute inset-x-[12%] top-[72%] flex h-[17%] items-center justify-center whitespace-nowrap bg-[#0db1cd] text-[7px] font-extrabold leading-none text-[#061c24] xl:text-[9px]">
+                    {isEN ? "100% RECOMMENDED" : "100 % EMPFOHLEN"}
+                  </span>
+                </span>
+                <span aria-hidden="true" className="block text-[15px] leading-4 tracking-[0.1em] text-[#f2d784] xl:text-[17px] xl:leading-5">★★★★★</span>
+              </a>
+              <a
+                href={KUNUNU_REVIEWS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={isEN
+                  ? "kununu Top Company and Open Company for NEO THE AGENCY"
+                  : "kununu Top Company und Open Company für NEO THE AGENCY"}
+                className="col-span-2 grid grid-cols-2 items-center gap-2 rounded-md outline-offset-4 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+              >
+                <img
+                  src={`${import.meta.env.BASE_URL}logos/platforms/kununu-top-company.jpg`}
+                  alt=""
+                  width={280}
+                  height={185}
+                  className="block h-auto w-full rounded-md shadow-lg"
+                />
+                <img
+                  src={`${import.meta.env.BASE_URL}logos/platforms/kununu-open-company.jpg`}
+                  alt=""
+                  width={280}
+                  height={185}
+                  className="block h-auto w-full rounded-md shadow-lg"
+                />
+              </a>
+            </div>
             <PlatformBadges className="pointer-events-auto flex-1" />
           </div>
         </div>
